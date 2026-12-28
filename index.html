@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F4E78">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="تقييم المعارض">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
+<title>تقييم أداء المعارض</title>
+<style>
+:root{--p:#1F4E78;--bg:#f2f5f9;--c:#fff;--b:#d5dce6;--t:#1b2733;--ok:#2e7d32;--w:#e08a00;--bad:#c62828;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+@supports (-webkit-touch-callout: none){input,select,textarea{font-size:16px}}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--t);font-size:14px;padding-bottom:calc(104px + var(--sab))}
+header{background:var(--p);color:#fff;padding:calc(10px + var(--sat)) 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:20}
+header .ht{display:flex;flex-direction:column;min-width:0}
+header b{font-size:16px}
+header small{opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw}
+header .hb{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;flex-shrink:0}
+nav{display:flex;background:#fff;border-bottom:1px solid var(--b);position:sticky;top:calc(48px + var(--sat));z-index:19}
+nav button{flex:1;padding:11px 4px;border:0;background:none;font:inherit;cursor:pointer;border-bottom:3px solid transparent;color:var(--t)}
+nav button.on{border-color:var(--p);color:var(--p);font-weight:bold}
+main{max-width:980px;margin:auto;padding:12px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:12px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+label{display:block;font-size:12px;color:#556;margin-bottom:3px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--b);border-radius:7px;font:inherit;background:#fff;color:var(--t)}
+textarea{min-height:70px}
+button.b{background:var(--p);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer}
+button.b:active{opacity:.85}
+button.b.g{background:#fff;color:var(--p);border:1px solid var(--p)}
+button.b.ok{background:var(--ok)}
+button.b.d{background:var(--bad)}
+button.b.s{padding:6px 10px;font-size:12px}
+button.b:disabled{opacity:.55;cursor:not-allowed}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{padding:8px 14px;border:2px solid var(--b);border-radius:20px;cursor:pointer;background:#fff;font-size:13px}
+.chip.on{border-color:var(--p);background:#e8f0f8}
+.chip.Draft{border-color:var(--w)}
+.chip.Submitted{border-color:var(--ok);background:#eaf6ea}
+.sec{background:#e8eef5;padding:8px 10px;border-radius:7px;font-weight:bold;display:flex;justify-content:space-between;margin:10px 0 4px}
+.it{padding:8px 0;border-bottom:1px solid #eef1f5}.it p{margin:0 0 6px;font-size:13px;line-height:1.6}
+.sc{display:flex;gap:6px}.sc button{flex:1;padding:9px 2px;border:1px solid var(--b);background:#fff;border-radius:7px;font:inherit;cursor:pointer;font-size:12px;color:var(--t)}
+.sc button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.sc.j button.on{background:var(--ok);border-color:var(--ok)}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.tabs{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;padding-bottom:2px}.tabs button{white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid var(--b);padding:6px;text-align:center}th{background:#e8eef5}
+td.l{text-align:right}.tw{overflow-x:auto}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--p);padding:8px 12px calc(8px + var(--sab));display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;z-index:30}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.kp div{background:#fff;border:1px solid var(--b);border-radius:10px;padding:10px;text-align:center}.kp b{display:block;font-size:22px;color:var(--p)}
+.pl{border:1px solid var(--b);border-radius:8px;padding:8px;margin-bottom:8px;background:#fafbfd}
+.tag{padding:2px 8px;border-radius:10px;font-size:12px;color:#fff;display:inline-block}
+.tag.ok{background:var(--ok)}.tag.w{background:var(--w)}
+.hide{display:none!important}
+#ld{position:fixed;inset:0;background:rgba(255,255,255,.84);display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;z-index:99;font-weight:bold;text-align:center;padding:20px}
+.sp{width:34px;height:34px;border:4px solid #d5dce6;border-top-color:var(--p);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#ts{position:fixed;top:calc(58px + var(--sat));left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;z-index:120;max-width:92%;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+#ts.e{background:var(--bad)}
+#ts.ok{background:var(--ok)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.52);display:flex;align-items:center;justify-content:center;padding:16px;z-index:110}
+.modal .box{background:#fff;border-radius:12px;padding:16px;width:100%;max-width:440px;max-height:92vh;overflow-y:auto;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.modal h3{margin:0 0 8px;color:var(--p)}
+.hint{font-size:12px;color:#556;line-height:1.5;margin:4px 0 10px}
+.att-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.att-name{font-weight:bold;word-break:break-word;font-size:13px}
+.prog{width:100%;max-width:260px;height:8px;background:#dce3ec;border-radius:6px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--p);width:0%;transition:width .2s}
+</style>
+</head>
+<body>
+<div id="ld" class="hide">
+  <div class="sp"></div>
+  <div id="ldTxt">جاري التحميل...</div>
+  <div class="prog hide" id="ldProg"><i id="ldBar"></i></div>
+</div>
+<div id="ts" class="hide"></div>
+
+<!-- نافذة إعداد رابط الـ API وتسجيل الدخول بالإيميل -->
+<div id="cfgModal" class="modal hide">
+  <div class="box">
+    <h3>إعدادات الاتصال والحساب</h3>
+    <p class="hint">أدخل بريدك الإلكتروني المسجل في شيت <b>Users</b> أو <b>Branches</b>. يمكنك أيضاً تعديل رابط الـ Web App URL الخاص بـ Google Apps Script مباشرة من هنا.</p>
+    <div style="margin-bottom:10px">
+      <label>البريد الإلكتروني المسجل (إجباري)</label>
+      <input type="email" id="cfgEmail" dir="ltr" placeholder="name@company.com" autocomplete="email">
+    </div>
+    <div style="margin-bottom:10px">
+      <label>رابط Google Apps Script Web App (API_URL)</label>
+      <input type="url" id="cfgUrl" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec">
+    </div>
+    <div style="margin-bottom:10px">
+      <label>مفتاح الوصول API Token (اختياري)</label>
+      <input type="password" id="cfgTok" dir="ltr" placeholder="اتركه فارغاً إن لم يكن مفعلاً">
+    </div>
+    <div id="cfgMsg" class="hint" style="min-height:18px"></div>
+    <div class="row" style="gap:8px;margin-top:8px">
+      <button class="b g" id="cfgTest" type="button">اختبار الاتصال</button>
+      <button class="b ok" id="cfgSave" type="button">حفظ ودخول</button>
+    </div>
+    <button class="b g s hide" id="cfgClose" type="button" style="width:100%;margin-top:8px">إغلاق</button>
+  </div>
+</div>
+
+<header>
+  <div class="ht"><b>تقييم أداء المعارض</b><small id="usr">غير متصل</small></div>
+  <button class="hb" id="btnCfg" type="button">⚙ الإعدادات</button>
+</header>
+<nav><button data-v="vV" class="on">الزيارات</button><button data-v="vM">الشهري والجدارة</button><button data-v="vS">الإحصائيات</button><button data-v="vA" id="navA" class="hide">تحليل (أدمن)</button></nav>
+<main>
+<section id="vV">
+  <div class="card">
+    <div class="row">
+      <div><label>الفرع</label><select id="vb"></select></div>
+      <div><label>تاريخ الزيارة</label><input type="date" id="vd"></div>
+      <div><label>وقت الزيارة</label><input type="time" id="vt"></div>
+    </div>
+    <label style="margin-top:8px" id="mxl">رقم الزيارة</label>
+    <div class="chips" id="chips"></div>
+    <div id="vact" class="row" style="gap:6px"></div>
+  </div>
+  <div id="done" class="card hide"></div>
+  <div id="ed" class="hide">
+    <div class="card" id="info"></div>
+    <div class="tabs">
+      <button class="b" data-e="eC">التشييك ليست</button><button class="b g" data-e="eE">تقييم الأداء</button>
+      <button class="b g" data-e="eP">خطة العمل</button><button class="b g" data-e="eR">أخطاء متكررة</button><button class="b g" data-e="eD">قرارات هامة مطلوبة من إدارة الفرع</button><button class="b g" data-e="eI">الصور والمرفقات</button>
+    </div>
+    <div id="eC" class="card"></div><div id="eE" class="card hide"></div>
+    <div id="eP" class="card hide"></div><div id="eR" class="card hide"></div><div id="eD" class="card hide"></div><div id="eI" class="card hide"></div>
+    <div class="bar">
+      <div id="live"></div>
+      <div style="display:flex;gap:6px"><button class="b g" id="bd">حفظ مسودة</button> <button class="b ok" id="bs">رفع تقارير الزيارة</button></div>
+    </div>
+  </div>
+</section>
+<section id="vM" class="hide">
+  <div class="card"><div class="row">
+    <div><label>الفرع</label><select id="mb"></select></div>
+    <div><label>الشهر</label><input type="month" id="mm"></div>
+    <div style="align-self:end"><button class="b" id="mgo">عرض</button></div></div></div>
+  <div id="mout"></div>
+</section>
+<section id="vS" class="hide">
+  <div class="card"><div class="row">
+    <div><label>الشهر</label><input type="month" id="sm"></div>
+    <div style="align-self:end"><button class="b" id="sgo">عرض</button></div></div></div>
+  <div id="sout"></div>
+</section>
+<section id="vA" class="hide">
+  <div class="card"><b>تحليل شهري</b><div class="row">
+    <div><label>الشهر</label><input type="month" id="am"></div>
+    <div><label>حد اشتباه تكرار نفس الدرجات (% من البنود)</label><input type="number" id="thr" value="80" min="1" max="100"></div>
+    <div style="align-self:end"><button class="b" id="ago">عرض التحليل</button></div></div></div>
+  <div id="aout"></div>
+  <div class="card"><b>التقييم الربع سنوي لمديري المناطق (الزيارات المنفذة مقابل المستهدف)</b><div class="row">
+    <div><label>السنة</label><input type="number" id="qy"></div>
+    <div><label>الربع</label><select id="qq"><option value="1">الأول (يناير–مارس)</option><option value="2">الثاني (أبريل–يونيو)</option><option value="3">الثالث (يوليو–سبتمبر)</option><option value="4">الرابع (أكتوبر–ديسمبر)</option></select></div>
+    <div style="align-self:end"><button class="b" id="qgo">عرض</button></div></div></div>
+  <div id="qout"></div>
+</section>
+</main>
+<script>
+/* =========================================================================
+ * إعدادات الاتصال بخادم Google Apps Script (REST API)
+ * استبدل الرابط أدناه برابط الـ Web App URL بعد نشر Code.gs
+ * ========================================================================= */
+const API_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+const API_TOKEN = ''; // اختياري: ضع نفس قيمة API_TOKEN في شيت Config إن رغبت
+
+/* ---- مفاتيح التخزين المحلي ---- */
+const LS_URL = 'gas_api_url_v1';
+const LS_EMAIL = 'gas_user_email_v1';
+const LS_TOKEN = 'gas_api_token_v1';
+
+const getApiUrl = () => (localStorage.getItem(LS_URL) || API_URL || '').trim();
+const getUserEmail = () => (localStorage.getItem(LS_EMAIL) || '').trim().toLowerCase();
+const getApiToken = () => (localStorage.getItem(LS_TOKEN) || API_TOKEN || '').trim();
+const isPlaceholderUrl = u => !u || u.includes('YOUR_SCRIPT_ID') || !/^https?:\/\/.+/i.test(u);
+
+/* ---- أدوات مساعدة ---- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cls=p=>p<70?'ضعيف':p<80?'متوسط':p<86?'جيد':p<91?'جيد جداً':'ممتاز';
+const COL={'ضعيف':'#c62828','متوسط':'#e08a00','جيد':'#f9a825','جيد جداً':'#2e7d32','ممتاز':'#1565c0','-':'#999'};
+const tag=c=>`<span class="tag" style="background:${COL[c]||'#999'}">${esc(c)}</span>`;
+const f1=x=>x==null?'-':(+x).toFixed(1)+'%';
+const fmtSize=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+
+let _tsTimer=null;
+function toast(m,type){
+  const t=$('#ts');t.textContent=m;
+  t.className=type===1?'e':(type==='ok'?'ok':'');
+  clearTimeout(_tsTimer);
+  _tsTimer=setTimeout(()=>t.className='hide',type===1?6500:2800);
+}
+function setLoading(txt,pct){
+  $('#ldTxt').textContent=txt||'جاري التحميل...';
+  if(typeof pct==='number'){
+    $('#ldProg').classList.remove('hide');
+    $('#ldBar').style.width=Math.max(0,Math.min(100,pct))+'%';
+  }else{
+    $('#ldProg').classList.add('hide');
+  }
+}
+async function run(fn,msg){
+  setLoading(msg||'جاري التحميل...');
+  $('#ld').classList.remove('hide');
+  try{return await fn();}
+  catch(e){toast(e&&e.message?e.message:String(e),1);}
+  finally{$('#ld').classList.add('hide');$('#ldProg').classList.add('hide');}
+}
+function group(a){const m=[];a.forEach(i=>{let s=m.find(x=>x.name===i.section);if(!s)m.push(s={name:i.section,items:[]});s.items.push(i);});return m;}
+const mxv=()=>{const b=S.boot.branches.find(x=>x.branch_code===$('#vb').value);return Array.from({length:b?b.visits_count:4},(_,i)=>i+1);};
+const S={boot:null,vl:[],sel:null,v:null,sc:{},ck:{},plan:[],err:[],dec:[],img:[],att:[],eventsBound:false};
+const SC=['ضعيف','مقبول','جيد','جيد جداً'];
+const MAXI=8;
+const MAXP=5;
+const MAX_PDF_BYTES=10*1024*1024; // 10 MB حد أقصى آمن للملف الواحد مع Base64 في Apps Script
+
+/* ---- عميل REST API القياسي باستخدام fetch() (يدعم CORS & Redirects في Apps Script) ---- */
+async function api(action, params={}, opts={}){
+  const url = getApiUrl();
+  if(isPlaceholderUrl(url)){
+    openCfgModal(true,'يرجى ضبط رابط Google Apps Script Web App URL أولاً.');
+    throw new Error('لم يتم ضبط رابط API_URL بعد');
+  }
+  const email = getUserEmail();
+  if(action !== 'ping' && !email){
+    openCfgModal(true,'يرجى إدخال بريدك الإلكتروني المسجل للدخول.');
+    throw new Error('يرجى إدخال البريد الإلكتروني أولاً');
+  }
+
+  const timeoutMs = opts.timeoutMs || 90000;
+  const ctrl = new AbortController();
+  const timer = setTimeout(()=>ctrl.abort(), timeoutMs);
+
+  try{
+    let resp;
+    if(opts.method === 'GET'){
+      const q = new URLSearchParams({ action, ...params });
+      const tok = getApiToken();
+      if(tok) q.set('api_token', tok);
+      if(email && action !== 'ping') q.set('user_email', email);
+      resp = await fetch(url + (url.includes('?') ? '&' : '?') + q.toString(), {
+        method: 'GET',
+        cache: 'no-store',
+        redirect: 'follow',
+        signal: ctrl.signal
+      });
+    }else{
+      const body = { action, ...params };
+      if(email) body.user_email = email;
+      const tok = getApiToken();
+      if(tok) body.api_token = tok;
+      // text/plain يتفادى طلب Preflight OPTIONS الذي يرفضه Google Apps Script
+      resp = await fetch(url, {
+        method: 'POST',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        redirect: 'follow',
+        body: JSON.stringify(body),
+        signal: ctrl.signal
+      });
+    }
+
+    const text = await resp.text();
+    let json;
+    try{
+      json = JSON.parse(text);
+    }catch(e){
+      if(!resp.ok) throw new Error('خطأ في الاتصال بالخادم (HTTP ' + resp.status + ')');
+      throw new Error('استجابة غير صالحة من الخادم. تأكد من نشر Web App بصلاحية "Anyone" واستخدام رابط /exec الصحيح.');
+    }
+
+    if(!resp.ok || json.ok === false){
+      throw new Error(json.error || ('خطأ من الخادم (HTTP ' + resp.status + ')'));
+    }
+    return json.data;
+  }catch(e){
+    if(e && e.name === 'AbortError'){
+      throw new Error('انتهت مهلة الاتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى.');
+    }
+    throw e;
+  }finally{
+    clearTimeout(timer);
+  }
+}
+
+/* ---- شاشة الإعدادات وتسجيل الدخول ---- */
+function openCfgModal(required, msg){
+  const curUrl = localStorage.getItem(LS_URL) || (isPlaceholderUrl(API_URL) ? '' : API_URL);
+  $('#cfgUrl').value = curUrl;
+  $('#cfgEmail').value = getUserEmail();
+  $('#cfgTok').value = localStorage.getItem(LS_TOKEN) || API_TOKEN || '';
+  $('#cfgMsg').textContent = msg || '';
+  $('#cfgMsg').style.color = msg ? 'var(--bad)' : '#556';
+  $('#cfgClose').classList.toggle('hide', !!required && !S.boot);
+  $('#cfgModal').classList.remove('hide');
+}
+
+$('#btnCfg').onclick = () => openCfgModal(false, '');
+$('#cfgClose').onclick = () => $('#cfgModal').classList.add('hide');
+
+$('#cfgTest').onclick = async () => {
+  const testUrl = $('#cfgUrl').value.trim();
+  if(!/^https?:\/\/.+/i.test(testUrl)){
+    $('#cfgMsg').style.color='var(--bad)';
+    $('#cfgMsg').textContent='أدخل رابط Web App صحيح يبدأ بـ https://';
+    return;
+  }
+  $('#cfgMsg').style.color='#556';
+  $('#cfgMsg').textContent='جاري اختبار الاتصال...';
+  const prevUrl = localStorage.getItem(LS_URL);
+  try{
+    localStorage.setItem(LS_URL, testUrl);
+    const res = await api('ping', {}, { method: 'GET', timeoutMs: 30000 });
+    $('#cfgMsg').style.color='var(--ok)';
+    $('#cfgMsg').textContent='تم الاتصال بنجاح ✓ (إصدار ' + esc(res.version || '2.0') + (res.token_required ? ' • يتطلب Token' : '') + ')';
+  }catch(e){
+    if(prevUrl) localStorage.setItem(LS_URL, prevUrl); else localStorage.removeItem(LS_URL);
+    $('#cfgMsg').style.color='var(--bad)';
+    $('#cfgMsg').textContent=e.message || 'فشل الاتصال';
+  }
+};
+
+$('#cfgSave').onclick = () => {
+  const u = $('#cfgUrl').value.trim();
+  const em = $('#cfgEmail').value.trim().toLowerCase();
+  const tok = $('#cfgTok').value.trim();
+  if(!/^https?:\/\/.+/i.test(u)){
+    $('#cfgMsg').style.color='var(--bad)';
+    $('#cfgMsg').textContent='أدخل رابط Google Apps Script Web App صحيح.';
+    return;
+  }
+  if(!em || !em.includes('@')){
+    $('#cfgMsg').style.color='var(--bad)';
+    $('#cfgMsg').textContent='أدخل بريداً إلكترونياً صحيحاً.';
+    return;
+  }
+  if(u === API_URL) localStorage.removeItem(LS_URL); else localStorage.setItem(LS_URL, u);
+  localStorage.setItem(LS_EMAIL, em);
+  if(tok === API_TOKEN) localStorage.removeItem(LS_TOKEN); else localStorage.setItem(LS_TOKEN, tok);
+  $('#cfgModal').classList.add('hide');
+  bootApp();
+};
+
+/* ---- التنقل ---- */
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));['vV','vM','vS','vA'].forEach(v=>$('#'+v).classList.toggle('hide',v!==b.dataset.v));});
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('g',x!==b));['eC','eE','eP','eR','eD','eI'].forEach(v=>$('#'+v).classList.toggle('hide',v!==b.dataset.e));});
+
+/* ---- بدء التطبيق ---- */
+function bindEventsOnce(){
+  if(S.eventsBound) return;
+  S.eventsBound = true;
+  $('#vb').onchange=$('#vd').onchange=()=>run(refreshChips);
+  $('#mgo').onclick=()=>run(loadMonthly);
+  $('#ago').onclick=()=>run(loadAnalysis);
+  $('#qgo').onclick=()=>run(loadQuarter);
+  $('#sgo').onclick=()=>run(loadStats);
+  $('#bd').onclick=()=>run(()=>save(false));
+  $('#bs').onclick=()=>run(()=>save(true));
+}
+
+function bootApp(){
+  if(isPlaceholderUrl(getApiUrl()) || !getUserEmail()){
+    openCfgModal(true, isPlaceholderUrl(getApiUrl()) ? 'ابدأ بإدخال رابط Web App URL وبريدك الإلكتروني.' : '');
+    return;
+  }
+  bindEventsOnce();
+  run(async()=>{
+    S.boot=await api('bootstrap');const B=S.boot;
+    $('#usr').textContent=B.user.name+(B.user.role==='admin'?' (أدمن)':'');
+    const opts=B.branches.map(b=>`<option value="${esc(b.branch_code)}">${esc(b.branch_name)}</option>`).join('');
+    ['#vb','#mb'].forEach(s=>$(s).innerHTML=opts);
+    $('#vd').value=B.today;$('#mm').value=$('#sm').value=B.today.slice(0,7);
+    if(B.user.role==='admin'){
+      $('#navA').classList.remove('hide');
+      $('#am').value=B.today.slice(0,7);
+      $('#qy').value=B.today.slice(0,4);
+      $('#qq').value=Math.floor((+B.today.slice(5,7)-1)/3)+1;
+    }else{
+      $('#navA').classList.add('hide');
+    }
+    await refreshChips();
+  }, 'جاري تحميل بيانات المعارض...');
+}
+
+bootApp();
+
+/* ---- اختيار الزيارة ---- */
+async function refreshChips(){
+  $('#ed').classList.add('hide');$('#done').classList.add('hide');
+  S.vl=await api('visitsFor',{branch:$('#vb').value,month:$('#vd').value.slice(0,7)});
+  const free=mxv().find(n=>!S.vl.find(v=>v.no===n));
+  const dr=S.vl.find(v=>v.status==='Draft');
+  S.sel=dr?dr.no:(free||null);drawChips();
+}
+function drawChips(){
+  $('#mxl').textContent='رقم الزيارة (هذا الفرع مطلوب له '+mxv().length+' زيارات في الشهر، والفاصل الأدنى بين الزيارات '+(mxv().length>=4?7:10)+' أيام)';
+  $('#chips').innerHTML=mxv().map(n=>{const v=S.vl.find(x=>x.no===n);
+    return `<div class="chip ${v?v.status:''} ${S.sel===n?'on':''}" data-n="${n}">زيارة ${n}${v?(v.status==='Draft'?' • مسودة':' • مرفوعة '+(+v.pct).toFixed(0)+'%'):''}</div>`;}).join('');
+  $$('.chip').forEach(c=>c.onclick=()=>{S.sel=+c.dataset.n;drawChips();});
+  const v=S.vl.find(x=>x.no===S.sel),isA=S.boot.user.role==='admin';let h='';
+  if(!S.sel)h='<span>تم استكمال '+mxv().length+' زيارات لهذا الفرع في هذا الشهر.</span>';
+  else if(!v)h='<button class="b" id="go">بدء الزيارة '+S.sel+'</button>';
+  else if(v.status==='Draft')h='<button class="b" id="go">متابعة المسودة</button> <button class="b d" id="del">حذف المسودة</button>';
+  else{h=`<a class="b" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener noreferrer" href="${esc(v.pdf_url)}">فتح تقرير PDF</a>`;
+    if(isA)h+=' <button class="b g" id="reo">إعادة فتح</button> <button class="b d" id="del">حذف</button>';}
+  $('#vact').innerHTML=h;
+  if($('#go'))$('#go').onclick=()=>run(()=>startVisit(v));
+  if($('#del'))$('#del').onclick=()=>{if(confirm('تأكيد الحذف؟'))run(async()=>{await api('deleteVisit',{visit_id:v.visit_id});toast('تم الحذف','ok');await refreshChips();});};
+  if($('#reo'))$('#reo').onclick=()=>run(async()=>{await api('reopenVisit',{visit_id:v.visit_id});toast('تمت إعادة الفتح','ok');await refreshChips();});
+}
+
+/* ---- شاشة الزيارة ---- */
+async function startVisit(v){
+  const b=S.boot.branches.find(x=>x.branch_code===$('#vb').value);
+  S.v={id:v?v.visit_id:null,branch:b,no:S.sel};S.sc={};S.ck={};S.plan=[];S.err=[];S.dec=[];S.img=[];S.att=[];let notes='';
+  if(v){
+    const d=await api('loadVisit',{visit_id:v.visit_id});
+    S.sc=d.scores;S.ck=d.checklist;S.plan=d.plan;S.err=d.errors;S.dec=d.decisions||[];
+    S.img=d.images||[];S.att=d.attachments||[];notes=d.notes;
+    if(d.visit_time)$('#vt').value=d.visit_time;if(d.visit_date)$('#vd').value=d.visit_date;
+  }
+  while(S.plan.length<3)S.plan.push({});while(S.err.length<3)S.err.push({});while(S.dec.length<3)S.dec.push({});
+  $('#info').innerHTML=`<b>${esc(b.branch_name)}</b> — زيارة رقم ${S.sel}<div class="row" style="margin-top:6px;font-size:13px"><div>مدير المعرض: ${esc(b.manager_name)}</div><div>الكود: ${esc(b.manager_code)}</div><div>الوظيفة: ${esc(b.manager_title)}</div><div>المدير المباشر: ${esc(b.direct_manager)}</div></div>`;
+  drawChecklist(notes);drawEval();drawRows('eP','plan','خطة العمل خلال الزيارة');drawRows('eR','err','أخطاء متكررة أثناء الزيارات');drawRows('eD','dec','قرارات هامة مطلوبة من إدارة الفرع');drawImgs();live();
+  $('#ed').classList.remove('hide');window.scrollTo(0,200);
+}
+function drawChecklist(notes){
+  const it=S.boot.items.filter(i=>i.type==='CHECK');let h='<div class="row" style="margin-bottom:8px;gap:6px"><button class="b ok" id="ckall">تم تنفيذ كل البنود</button><button class="b g" id="ckno">إلغاء تحديد الكل</button></div>';
+  group(it).forEach(g=>{h+=`<div class="sec">${esc(g.name)}</div>`;g.items.forEach(i=>{const c=S.ck[i.id]||{};
+    h+=`<div class="it"><p class="clamp">${esc(i.text)}</p><label style="display:inline"><input type="checkbox" style="width:auto" data-c="${i.id}" ${c.done?'checked':''}> تم التنفيذ</label><input data-n="${i.id}" placeholder="ملاحظات" value="${esc(c.note||'')}" style="margin-top:6px"></div>`;});});
+  h+=`<div class="sec">ملاحظات أخرى خلال الزيارة</div><textarea id="notes" style="min-height:110px">${esc(notes)}</textarea>`;
+  const e=$('#eC');e.innerHTML=h;
+  const setAll=v=>{it.forEach(i=>(S.ck[i.id]=S.ck[i.id]||{}).done=v);drawChecklist($('#notes').value);live();};
+  $('#ckall').onclick=()=>setAll(true);$('#ckno').onclick=()=>setAll(false);
+  e.onclick=ev=>{if(ev.target.classList.contains('clamp'))ev.target.classList.toggle('clamp');};
+  $$('[data-c]').forEach(x=>x.onchange=()=>{(S.ck[x.dataset.c]=S.ck[x.dataset.c]||{}).done=x.checked;live();});
+  $$('[data-n]').forEach(x=>x.oninput=()=>{(S.ck[x.dataset.n]=S.ck[x.dataset.n]||{}).note=x.value;});
+}
+function drawEval(){
+  const it=S.boot.items.filter(i=>i.type==='EVAL');let h='',n=0;
+  group(it).forEach((g,gi)=>{h+=`<div class="sec"><span>${esc(g.name)}</span><span id="st${gi}"></span></div>`;
+    g.items.forEach(i=>{n++;h+=`<div class="it"><p>${n}. ${esc(i.text)}</p><div class="sc" data-i="${i.id}">${SC.map((l,k)=>`<button data-v="${k+1}" class="${S.sc[i.id]===k+1?'on':''}">${k+1} - ${l}</button>`).join('')}</div></div>`;});});
+  const e=$('#eE');e.innerHTML=h;
+  e.onclick=ev=>{const b=ev.target.closest('.sc button');if(!b)return;const id=b.parentNode.dataset.i;S.sc[id]=+b.dataset.v;
+    [...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));live();};
+}
+function live(){
+  const it=S.boot.items.filter(i=>i.type==='EVAL');let t=0,m=0;
+  it.forEach(i=>{if(S.sc[i.id]){t+=S.sc[i.id];m++;}});
+  group(it).forEach((g,gi)=>{const e=$('#st'+gi);if(e)e.textContent=g.items.reduce((a,i)=>a+(S.sc[i.id]||0),0)+' / '+g.items.length*4;});
+  const p=t/(it.length*4)*100,cd=S.boot.items.filter(i=>i.type==='CHECK'&&(S.ck[i.id]||{}).done).length;
+  $('#live').innerHTML=`<b>${t}</b> / ${it.length*4} • ${p.toFixed(1)}% ${tag(cls(p))}<br><small>تم تقييم ${m}/${it.length} • تشييك ${cd}/${S.boot.items.filter(i=>i.type==='CHECK').length}</small>`;
+}
+function drawRows(id,key,title){
+  const F=[['observation','الملاحظة'],['reason','سبب الملاحظة'],['responsible','المسؤول عن التنفيذ'],['deadline','وقت الانتهاء'],['recommendation','توصيات']];
+  const e=$('#'+id);
+  e.innerHTML=`<b>${title}</b>`+S[key].map((r,i)=>`<div class="pl"><b>${i+1}</b> <button class="b d s" data-x="${i}" style="float:left">حذف</button><div class="row">${F.map(f=>`<div><label>${f[1]}</label><input ${f[0]==='deadline'?'type="date"':''} data-k="${f[0]}" data-i="${i}" value="${esc(r[f[0]]||'')}"></div>`).join('')}</div></div>`).join('')+(S[key].length<20?'<button class="b g" data-add="1">+ إضافة صف</button>':'');
+  e.oninput=ev=>{const t=ev.target;if(t.dataset.k)S[key][+t.dataset.i][t.dataset.k]=t.value;};
+  e.onclick=ev=>{const t=ev.target;if(t.dataset.add){S[key].push({});drawRows(id,key,title);}if(t.dataset.x!==undefined){S[key].splice(+t.dataset.x,1);drawRows(id,key,title);}};
+}
+
+/* ---- ضغط الصور وقراءة ملفات PDF بصيغة Base64 ---- */
+function shrink(file){
+  return new Promise((ok,no)=>{
+    const r=new FileReader();
+    r.onerror=()=>no(new Error('تعذر قراءة الصورة'));
+    r.onload=()=>{
+      const im=new Image();
+      im.onerror=()=>no(new Error('ملف الصورة غير صالح'));
+      im.onload=()=>{
+        const k=Math.min(1,1280/Math.max(im.width,im.height));
+        const c=document.createElement('canvas');
+        c.width=Math.round(im.width*k);
+        c.height=Math.round(im.height*k);
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+        ok(c.toDataURL('image/jpeg',0.72));
+      };
+      im.src=r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+function readAsDataUrl(file){
+  return new Promise((ok,no)=>{
+    const r=new FileReader();
+    r.onerror=()=>no(new Error('تعذر قراءة الملف: '+(file.name||'')));
+    r.onload=()=>ok(String(r.result||''));
+    r.readAsDataURL(file);
+  });
+}
+
+function drawImgs(){
+  const e=$('#eI');
+  let h=`<b>صور المخالفات</b> (حد أقصى ${MAXI} صور، تُرفع بالتتابع وتُضاف في آخر ملف الـ PDF)
+  <div class="row" style="margin:8px 0;gap:6px">
+    <button class="b" id="imcb" type="button">📷 التقاط صورة بالكاميرا</button>
+    <button class="b g" id="imb" type="button">🖼 اختيار صور من المعرض</button>
+    <input type="file" id="imc" accept="image/*" capture="environment" hidden>
+    <input type="file" id="imf" accept="image/*" multiple hidden>
+  </div>`;
+  h+=S.img.map((m,i)=>`<div class="pl">
+    <img src="${m.data||''}" style="max-width:100%;max-height:220px;border-radius:8px;display:block;margin-bottom:6px">
+    <div class="att-row">
+      <span class="tag ${m.file_id?'ok':'w'}">${m.file_id?'مرفوعة على Drive':'جاهزة للرفع'}</span>
+      <button class="b d s" data-ix="${i}" type="button">حذف الصورة</button>
+    </div>
+    <input data-ic="${i}" placeholder="وصف المخالفة" value="${esc(m.caption||'')}">
+  </div>`).join('');
+
+  h+=`<div class="sec" style="margin-top:14px">مرفقات PDF إضافية (اختياري)</div>
+  <p class="hint">يمكنك إرفاق حتى ${MAXP} ملفات PDF (الحد الأقصى 10 MB لكل ملف). يتم رفع الملفات بالتتابع تلقائياً عند الحفظ أو الرفع النهائي.</p>
+  <div style="margin:8px 0">
+    <button class="b g" id="pfb" type="button">📄 اختيار ملفات PDF</button>
+    <input type="file" id="pff" accept="application/pdf,.pdf" multiple hidden>
+  </div>`;
+  h+=S.att.map((a,i)=>`<div class="pl">
+    <div class="att-row">
+      <span class="att-name">📄 ${esc(a.file_name||'document.pdf')}${a.size?' <small style="font-weight:normal;color:#667">('+fmtSize(a.size)+')</small>':''}</span>
+      <span class="tag ${a.file_id?'ok':'w'}">${a.file_id?'مرفوع على Drive':'جاهز للرفع'}</span>
+    </div>
+    <input data-ac="${i}" placeholder="وصف المرفق (اختياري)" value="${esc(a.caption||'')}" style="margin-bottom:6px">
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      ${a.file_url?`<a class="b g s" style="text-decoration:none" target="_blank" rel="noopener noreferrer" href="${esc(a.file_url)}">فتح على Drive</a>`:''}
+      <button class="b d s" data-ax="${i}" type="button">حذف المرفق</button>
+    </div>
+  </div>`).join('');
+
+  e.innerHTML=h;
+
+  $('#imb').onclick=()=>$('#imf').click();
+  $('#imcb').onclick=()=>$('#imc').click();
+  $('#pfb').onclick=()=>$('#pff').click();
+
+  const onImgPick = ev => run(async()=>{
+    const files=[...(ev.target.files||[])];
+    ev.target.value='';
+    for(const f of files){
+      if(S.img.length>=MAXI){toast('الحد الأقصى '+MAXI+' صور',1);break;}
+      S.img.push({data:await shrink(f),file_name:f.name||('photo_'+Date.now()+'.jpg'),caption:''});
+    }
+    drawImgs();
+  }, 'جاري تجهيز وضغط الصور...');
+
+  $('#imf').onchange=onImgPick;
+  $('#imc').onchange=onImgPick;
+
+  $('#pff').onchange=ev=>run(async()=>{
+    const files=[...(ev.target.files||[])];
+    ev.target.value='';
+    for(const f of files){
+      if(S.att.length>=MAXP){toast('الحد الأقصى '+MAXP+' ملفات PDF',1);break;}
+      if(f.size>MAX_PDF_BYTES){toast('الملف "'+f.name+'" يتجاوز 10 MB',1);continue;}
+      const lower=(f.name||'').toLowerCase();
+      if(f.type && f.type!=='application/pdf' && !lower.endsWith('.pdf')){
+        toast('يُسمح فقط بملفات PDF هنا',1);continue;
+      }
+      const data=await readAsDataUrl(f);
+      S.att.push({file_name:f.name||('doc_'+Date.now()+'.pdf'),mime_type:f.type||'application/pdf',size:f.size,data,caption:''});
+    }
+    drawImgs();
+  }, 'جاري قراءة ملفات PDF...');
+
+  e.oninput=ev=>{
+    const t=ev.target;
+    if(t.dataset.ic!==undefined)S.img[+t.dataset.ic].caption=t.value;
+    if(t.dataset.ac!==undefined)S.att[+t.dataset.ac].caption=t.value;
+  };
+  e.onclick=ev=>{
+    const t=ev.target;
+    if(t.dataset.ix!==undefined){S.img.splice(+t.dataset.ix,1);drawImgs();}
+    if(t.dataset.ax!==undefined){S.att.splice(+t.dataset.ax,1);drawImgs();}
+  };
+}
+
+/* ---- حفظ الزيارة مع رفع الصور وملفات الـ PDF بالتتابع (Sequential) ---- */
+async function save(submit){
+  const it=S.boot.items,cd=it.filter(i=>i.type==='CHECK'&&(S.ck[i.id]||{}).done).length,ct=it.filter(i=>i.type==='CHECK').length;
+  if(submit){
+    const miss=it.filter(i=>i.type==='EVAL'&&!S.sc[i.id]).length;
+    if(miss){toast('باقي '+miss+' بند بدون تقييم',1);return;}
+    if(cd<ct&&!confirm('التشييك ليست غير مكتمل ('+cd+'/'+ct+'). الزيارة لا تُعتمد إلا بتنفيذ كل المهام. هل تريد الرفع؟'))return;
+    if(!confirm('رفع التقرير نهائياً وحفظ PDF على الدرايف؟'))return;
+  }
+
+  const newImgs = S.img.filter(m=>!m.file_id && m.data);
+  const newAtts = S.att.filter(a=>!a.file_id && a.data);
+  const totalSteps = 1 + newImgs.length + newAtts.length + (submit ? 1 : 0);
+  let doneSteps = 0;
+  const tick = msg => setLoading(msg, Math.round((doneSteps / totalSteps) * 100));
+
+  // 1) حفظ بيانات الزيارة أولاً (بدون Base64 لتفادي تضخم حجم الطلب)
+  tick('جاري حفظ بيانات الزيارة...');
+  const payload = {
+    visit_id: S.v.id,
+    branch_code: S.v.branch.branch_code,
+    visit_no: S.v.no,
+    visit_date: $('#vd').value,
+    visit_time: $('#vt').value,
+    scores: S.sc,
+    checklist: S.ck,
+    notes: $('#notes').value,
+    plan: S.plan,
+    decisions: S.dec,
+    errors: S.err,
+    validate_submit: submit,
+    existing_images: S.img.filter(m=>m.file_id).map(m=>({file_id:m.file_id,caption:m.caption||''})),
+    existing_attachments: S.att.filter(a=>a.file_id).map(a=>({file_id:a.file_id,file_name:a.file_name||'',caption:a.caption||''}))
+  };
+  const rDraft = await api('saveVisit', { payload, submit: false });
+  S.v.id = rDraft.visit_id;
+  doneSteps++;
+
+  // 2) رفع الصور الجديدة بالتتابع (صورة تلو الأخرى)
+  for(let i=0;i<S.img.length;i++){
+    const m = S.img[i];
+    if(m.file_id || !m.data) continue;
+    const seqNo = newImgs.indexOf(m) + 1;
+    tick('جاري رفع صورة '+seqNo+' من '+newImgs.length+'...');
+    const up = await api('uploadImage', {
+      visit_id: S.v.id,
+      branch_code: S.v.branch.branch_code,
+      idx: i + 1,
+      file_name: m.file_name || (S.v.id+'_'+(i+1)+'.jpg'),
+      caption: m.caption || '',
+      data: m.data
+    }, { timeoutMs: 120000 });
+    m.file_id = up.file_id;
+    m.file_url = up.file_url;
+    doneSteps++;
+  }
+
+  // 3) رفع ملفات PDF الجديدة بالتتابع (ملف تلو الآخر)
+  for(let i=0;i<S.att.length;i++){
+    const a = S.att[i];
+    if(a.file_id || !a.data) continue;
+    const seqNo = newAtts.indexOf(a) + 1;
+    tick('جاري رفع ملف PDF '+seqNo+' من '+newAtts.length+'...');
+    const up = await api('uploadAttachment', {
+      visit_id: S.v.id,
+      branch_code: S.v.branch.branch_code,
+      idx: i + 1,
+      file_name: a.file_name || (S.v.id+'_doc_'+(i+1)+'.pdf'),
+      mime_type: a.mime_type || 'application/pdf',
+      caption: a.caption || '',
+      data: a.data
+    }, { timeoutMs: 120000 });
+    a.file_id = up.file_id;
+    a.file_url = up.file_url;
+    delete a.data; // تحرير الذاكرة بعد نجاح الرفع
+    doneSteps++;
+  }
+
+  drawImgs();
+
+  // 4) اعتماد الزيارة وإنشاء تقرير الـ PDF النهائي على Drive
+  if(submit){
+    tick('جاري إنشاء تقرير PDF النهائي وحفظه على Drive...');
+    const r = await api('finalizeVisit', { visit_id: S.v.id }, { timeoutMs: 120000 });
+    doneSteps++;
+    tick('تم الرفع بنجاح!');
+    $('#ed').classList.add('hide');$('#done').classList.remove('hide');
+    $('#done').innerHTML=`<b style="color:var(--ok)">تم رفع تقرير الزيارة ${S.v.no}</b><p>${r.total} / ${r.max} — ${r.pct.toFixed(1)}% ${tag(r.result)}</p><a class="b" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener noreferrer" href="${esc(r.pdf_url)}">فتح ملف PDF على الدرايف</a>`;
+    window.scrollTo(0,0);await refreshChips();$('#done').classList.remove('hide');
+  }else{
+    toast('تم حفظ المسودة ورفع جميع الملفات بنجاح','ok');
+    await refreshChips2();
+  }
+}
+async function refreshChips2(){S.vl=await api('visitsFor',{branch:$('#vb').value,month:$('#vd').value.slice(0,7)});drawChips();}
+
+/* ---- الشهري والجدارة ---- */
+async function loadMonthly(){
+  const b=$('#mb').value,m=$('#mm').value,r=await api('monthly',{branch:b,month:m});
+  const J=S.boot.items.filter(i=>i.type==='JADARA');
+  let h=`<div class="card"><b>${esc(r.branch)}</b> — ${esc(m)} • زيارات مرفوعة: ${r.n}/${r.maxV} ${r.n<r.maxV?'<span style="color:var(--w)">(النتيجة مبدئية)</span>':''}
+  <div class="tw"><table><tr><th>القسم</th><th>المستهدف</th>${r.sections[0].weeks.map((_,i)=>`<th>أسبوع ${i+1}</th>`).join('')}<th>المحقق</th><th>النسبة</th></tr>`;
+  r.sections.forEach(s=>h+=`<tr><td class="l">${esc(s.name)}</td><td>${s.target}</td>${s.weeks.map(w=>`<td>${w==null?'-':w}</td>`).join('')}<td>${s.total}</td><td>${f1(s.pct)}</td></tr>`);
+  h+=`<tr><th>إجمالي كفاءة الأداء</th><th>${r.target}</th><th colspan="${r.maxV}"></th><th>${r.points}</th><th>${f1(r.pct)} ${tag(r.perfCls)}</th></tr></table></div></div>`;
+  h+=`<div class="card"><b>تقييم الجدارة والتميز في الأداء</b> (4 ضعيف • 8 جيد • 10 ممتاز)`;
+  J.forEach((i,k)=>h+=`<div class="it"><p>${k+1}. ${esc(i.text)}</p><div class="sc j" data-i="${i.id}">${[[4,'ضعيف'],[8,'جيد'],[10,'ممتاز']].map(x=>`<button data-v="${x[0]}" class="${r.jadScores[i.id]===x[0]?'on':''}">${x[0]} - ${x[1]}</button>`).join('')}</div></div>`);
+  h+=`<button class="b ok" id="sj" style="margin-top:10px">حفظ تقييم الجدارة</button></div>`;
+  h+=`<div class="card"><b>النتيجة النهائية للشهر</b><table><tr><th></th><th>النسبة</th><th>الوزن</th><th>المساهمة</th></tr>
+  <tr><td class="l">كفاءة الأداء (${r.maxV} زيارات)</td><td>${f1(r.pct)}</td><td>70%</td><td>${(r.pct*0.7).toFixed(1)}</td></tr>
+  <tr><td class="l">الجدارة والتميز</td><td>${f1(r.jadPct)}${r.jadTotal!=null?' ('+r.jadTotal+'/'+J.length*10+')':''}</td><td>30%</td><td>${r.jadPct==null?'-':(r.jadPct*0.3).toFixed(1)}</td></tr>
+  <tr><th>الإجمالي</th><th colspan="2">${r.final==null?'لم يكتمل (الجدارة غير مسجلة)':tag(r.finalCls)}</th><th>${f1(r.final)}</th></tr></table>
+  <small>التصنيف: أقل من 70 ضعيف • 70–79 متوسط • 80–85 جيد • 86–90 جيد جداً • 91+ ممتاز. المطلوب 80% على الأقل.</small></div>`;
+  $('#mout').innerHTML=h;
+  const js={};J.forEach(i=>{if(r.jadScores[i.id])js[i.id]=r.jadScores[i.id];});
+  $$('.sc.j').forEach(d=>d.onclick=ev=>{const b2=ev.target.closest('button');if(!b2)return;js[d.dataset.i]=+b2.dataset.v;[...d.children].forEach(x=>x.classList.toggle('on',x===b2));});
+  $('#sj').onclick=()=>run(async()=>{await api('saveJadara',{payload:{branch_code:b,month:m,scores:js}});toast('تم حفظ الجدارة','ok');await loadMonthly();});
+}
+
+/* ---- تحليل الأدمن ---- */
+const SN={1:'ضعيف',2:'مقبول',3:'جيد',4:'جيد جداً'};
+async function loadAnalysis(){
+  const r=await api('analysis',{month:$('#am').value,thr:+$('#thr').value||80});
+  let h='<div class="card tw"><b>أقل 10 فروع في التقييم الشهري النهائي</b><table><tr><th>#</th><th>الفرع</th><th>مدير المنطقة</th><th>الأداء</th><th>الجدارة</th><th>النهائي</th><th>التصنيف</th></tr>'
+   +r.bottom.map((x,i)=>`<tr><td>${i+1}</td><td class="l">${esc(x.branch_name)}</td><td>${esc(x.am_name)}</td><td>${f1(x.perf)}</td><td>${f1(x.jad)}</td><td>${f1(x.final)}${x.complete?'':'*'}</td><td>${tag(x.cls)}</td></tr>`).join('')
+   +`</table><small>* مبدئي (زيارات غير مكتملة). ${r.noFinal} فرع غير مشمول لعدم تسجيل الجدارة أو الزيارات.</small></div>`;
+  h+='<div class="card"><b>فروع تكرر فيها أداء ضعيف/مقبول في نفس البند (زيارتين أو أكثر)</b>';
+  if(!r.weak.length)h+='<p>لا يوجد.</p>';
+  r.weak.forEach(b=>h+=`<details><summary>${esc(b.branch_name)} — ${b.items.length} بند (${esc(b.am_name)})</summary><div class="tw"><table><tr><th>القسم</th><th>البند</th><th>الزيارات</th></tr>${b.items.map(i=>`<tr><td class="l">${esc(i.section)}</td><td class="l">${esc(i.text)}</td><td>${i.v.map(x=>'ز'+x[0]+': '+SN[x[1]]).join(' • ')}</td></tr>`).join('')}</table></div></details>`);
+  h+='</div><div class="card"><b>تكرار نفس التقييم في بنود الزيارات (احتمال نسخ ولصق)</b><div class="tw"><table><tr><th>الفرع</th><th>مدير المنطقة</th><th>زيارات</th><th>بنود متطابقة</th><th>النسبة</th><th>التوزيع</th><th></th></tr>'
+   +r.copy.map(c=>`<tr><td class="l">${esc(c.branch_name)}</td><td>${esc(c.am_name)}</td><td>${c.n}</td><td>${c.same}/${c.total}</td><td>${f1(c.pct)}</td><td>${[4,3,2,1].map(k=>SN[k]+': '+c.by[k]).join(' • ')}</td><td>${c.flag?'<span class="tag" style="background:var(--bad)">اشتباه</span>':''}</td></tr>`).join('')+'</table></div>'
+   +'<small>البند "متطابق" = نفس الدرجة في كل زيارات الفرع بالشهر (يُحسب لفرع له زيارتين فأكثر، والاشتباه من 3 زيارات). تقدير 4 ثابت قد يكون حقيقياً لفرع ممتاز، فراجع التوزيع.</small>';
+  r.copy.filter(c=>c.flag).forEach(c=>h+=`<details><summary>${esc(c.branch_name)} — بنود متطابقة (${c.same})</summary><div class="tw"><table><tr><th>القسم</th><th>البند</th><th>الدرجة</th></tr>${c.items.map(i=>`<tr><td class="l">${esc(i.section)}</td><td class="l">${esc(i.text)}</td><td>${SN[i.score]}</td></tr>`).join('')}</table></div></details>`);
+  $('#aout').innerHTML=h+'</div>';
+}
+async function loadQuarter(){
+  const r=await api('quarterly',{year:$('#qy').value,q:$('#qq').value});
+  $('#qout').innerHTML='<div class="card tw"><table><tr><th>مدير المنطقة</th><th>فروع</th>'+r.months.map(m=>`<th>${m}</th>`).join('')+'<th>المنفذ</th><th>المستهدف</th><th>نسبة التنفيذ</th><th>الجدارة</th></tr>'
+   +r.rows.map(a=>`<tr><td class="l">${esc(a.am_name)}</td><td>${a.branches}</td>${a.byMonth.map(m=>`<td>${m.d}/${m.t}</td>`).join('')}<td>${a.d}</td><td>${a.t}</td><td><b style="color:${a.rate>=90?'var(--ok)':a.rate>=70?'var(--w)':'var(--bad)'}">${a.rate.toFixed(1)}%</b></td><td>${a.jd}/${a.jt}</td></tr>`).join('')
+   +'</table><small>المستهدف = مجموع زيارات فروع المدير المطلوبة × 3 شهور (يُحسب على الفروع المسندة له حالياً). المنفذ = الزيارات المرفوعة فقط.</small></div>';
+}
+
+/* ---- الإحصائيات ---- */
+async function loadStats(){
+  const r=await api('dashboard',{month:$('#sm').value}),k=r.kpi;
+  const K=(n,t)=>`<div><b>${n}</b>${t}</div>`;
+  let h='<div class="kp">'+K(k.branches,'فرع')+K(k.submitted+' / '+k.expected,'زيارات مرفوعة')+K(k.drafts,'مسودات')+K(k.checklists,'تشييك ليست مرفوعة')+K(k.checklistRate.toFixed(0)+'%','نسبة تنفيذ بنود التشييك')+K(k.jadara,'جدارة مسجلة')+K(k.complete,'تقييمات شهرية مكتملة')+'</div>';
+  h+='<div class="card tw"><table><tr><th>الفرع</th><th>مدير المنطقة</th><th>ز1</th><th>ز2</th><th>ز3</th><th>ز4</th><th>الأداء</th><th>الجدارة</th><th>النهائي</th><th>التصنيف</th></tr>';
+  r.rows.forEach(x=>h+=`<tr><td class="l">${esc(x.branch_name)}</td><td>${esc(x.am_name)}</td>${x.visits.map((v,k)=>k>=x.maxV?'<td style="color:#aaa">غير مطلوب</td>':v?`<td style="color:${v.s==='Draft'?'var(--w)':'var(--ok)'}">${v.s==='Draft'?'مسودة':v.pct.toFixed(0)+'%'}</td>`:'<td>-</td>').join('')}<td>${f1(x.perf)}</td><td>${f1(x.jad)}</td><td>${f1(x.final)}${x.complete?'':'*'}</td><td>${tag(x.cls)}</td></tr>`);
+  h+='</table><small>* مبدئي: لم تكتمل زيارات الفرع المطلوبة أو الجدارة.</small></div>';
+  h+='<div class="card tw"><b>حسب مدير المنطقة</b><table><tr><th>مدير المنطقة</th><th>فروع</th><th>زيارات مرفوعة</th><th>مسودات</th><th>جدارة</th></tr>'+r.byAM.map(a=>`<tr><td class="l">${esc(a.am_name)}</td><td>${a.branches}</td><td>${a.visits} / ${a.expected}</td><td>${a.drafts}</td><td>${a.jadara}</td></tr>`).join('')+'</table></div>';
+  $('#sout').innerHTML=h;
+}
+
+/* ---- تسجيل Service Worker لدعم التثبيت كـ PWA على iOS و Android ---- */
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
